@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600&family=Noto+Sans+Tamil:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <section id="intro">
+    <video id="hero-video" autoplay muted playsinline>
+      <source src="royal_mahal_17s.mp4" type="video/mp4">
+    </video>
+
+    <div id="stage" aria-hidden="true">
+      <img id="frame-bg" src="frame.png" alt="">
+      <canvas id="fx-canvas"></canvas>
+
+      <div id="names-container">
+        <div class="name-slot">
+          <div id="groom-en" class="name-line en"></div>
+          <div id="groom-ta" class="name-line ta"></div>
+        </div>
+
+        <div id="divider-row" class="divider-row">
+          <span class="silver-line-wrap"><span class="silver-line"></span></span>
+          <span class="amp-symbol">&amp;</span>
+          <span class="silver-line-wrap"><span class="silver-line"></span></span>
+        </div>
+
+        <div class="name-slot">
+          <div id="bride-en" class="name-line en"></div>
+          <div id="bride-ta" class="name-line ta"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="poem-section">
+    <div class="poem-rule"></div>
+    <div id="poem-lines" class="poem-lines"></div>
+    <div class="poem-rule"></div>
+  </section>
+
+  <section id="our-story">
+    <h2 class="story-heading">Our Story</h2>
+    <div id="timeline" class="timeline">
+      <div class="timeline-track">
+        <div id="timeline-progress" class="timeline-progress"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="blessings">
+    <div class="blessings-card">
+      <h2 class="blessings-heading">Blessings from Family</h2>
+      <div class="blessings-rule"></div>
+      <div id="blessings-list" class="blessings-list"></div>
+      <p id="blessings-caption" class="blessings-caption"></p>
+    </div>
+  </section>
+
+  <section id="walking-and-ring">
+    <div class="duo-frame">
+      <div class="duo-col duo-walking">
+        <div class="walking-photo">
+          <img src="photos/walking.jpg" loading="lazy" alt="Walking Together">
+          <div class="curtain curtain-left" aria-hidden="true"></div>
+          <div class="curtain curtain-right" aria-hidden="true"></div>
+        </div>
+        <p id="walking-ta" class="duo-ta walking-ta"></p>
+        <p id="walking-en" class="duo-en walking-en"></p>
+      </div>
+
+      <div class="duo-divider" aria-hidden="true"></div>
+
+      <div class="duo-col duo-ring">
+        <div class="ring-photo">
+          <img src="photos/ring.jpg" loading="lazy" alt="Ring of Promise">
+        </div>
+        <p id="ring-ta" class="duo-ta ring-ta"></p>
+        <p id="ring-en" class="duo-en ring-en"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE A: Our Dua -->
+  <section id="our-dua" class="dua-page">
+    <h2 id="our-dua-title" class="page-heading"></h2>
+
+    <div id="dua-scroll" class="dua-scroll">
+      <div class="scroll-roller scroll-roller-top" aria-hidden="true"></div>
+      <div id="scroll-sheet" class="scroll-sheet">
+        <div class="scroll-inner">
+          <p id="dua-ar" class="dua-ar" dir="rtl" lang="ar"></p>
+          <p id="dua-ta" class="dua-ta"></p>
+          <p id="dua-source" class="dua-source"></p>
+        </div>
+      </div>
+      <div class="scroll-edge-light" aria-hidden="true"></div>
+      <div class="scroll-roller scroll-roller-bottom" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- Gratitude: Stardust Path + Tree of Gratitude -->
+  <section id="gratitude" class="gratitude-page">
+    <div id="stardust-wrap" class="stardust-wrap" aria-hidden="true">
+      <svg id="stardust-svg" class="stardust-svg" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <filter id="star-glow" x="-60%" y="-60%" width="220%" height="220%">
+            <feGaussianBlur stdDeviation="3.2" result="blur" />
+            <feMerge>
+              <feMergeNode in="blur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        <path id="stardust-trail-path" class="stardust-trail" d="M 48 54 C 190 18, 250 164, 410 120 C 570 76, 560 236, 730 198 C 825 178, 880 232, 944 252" fill="none" stroke="rgba(192,192,192,0.45)" stroke-width="1.4" stroke-dasharray="3 9" stroke-linecap="round" />
+        <g id="stardust-stars"></g>
+        <path id="stardust-final-star" class="stardust-final-star" d="" filter="url(#star-glow)" />
+      </svg>
+    </div>
+
+    <div id="gratitude-tree-wrap" class="gratitude-tree-wrap">
+      <div id="gratitude-tree-frame" class="gratitude-tree-frame">
+        <div id="gratitude-img-stage" class="gratitude-img-stage">
+          <img src="photos/gratitude-tree.jpg" loading="lazy" alt="Tree of Gratitude">
+          <div id="gratitude-spots" class="gratitude-spots" role="group" aria-label="Gratitude notes"></div>
+        </div>
+        <div class="gratitude-overlay" aria-hidden="true"></div>
+        <div id="gratitude-selected" class="gratitude-selected" aria-live="polite" hidden>
+          <p id="gratitude-line-ta" class="gratitude-line-ta"></p>
+          <p id="gratitude-line-en" class="gratitude-line-en"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="thank-you" class="thank-you-page">
+    <div id="thank-you-dim" class="thank-you-dim" aria-hidden="true"></div>
+    <div class="thank-you-content">
+      <h2 class="page-heading">Thank You</h2>
+      <div id="thank-you-lines" class="thank-you-lines"></div>
+      <p id="closing-bottom-line" class="closing-bottom-line"></p>
+    </div>
+    <div class="candles-row" aria-hidden="true">
+      <span class="candle-glow"></span>
+      <span class="candle-glow"></span>
+      <span class="candle-glow"></span>
+      <span class="candle-glow"></span>
+      <span class="candle-glow"></span>
+    </div>
+  </section>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

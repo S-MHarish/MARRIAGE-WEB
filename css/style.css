@@ -1,0 +1,1271 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  overflow-x: hidden;
+  background: #1a0510;
+  color: #f8f3e6;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+/* Intro Section */
+#intro {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #1a0510;
+}
+
+#hero-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 0.9s ease;
+}
+
+#hero-video.fade-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+#stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #1a0510;
+}
+
+#frame-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+#names-container {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.name-slot {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 90vw;
+  min-height: clamp(3.4rem, 9.5vw, 6.4rem);
+}
+
+.name-line {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  color: #f8f3e6;
+  -webkit-text-stroke: 0.9px rgba(214, 224, 220, 0.88);
+  paint-order: stroke fill;
+  text-shadow:
+    0 0 18px rgba(220, 230, 226, 0.34),
+    0 4px 16px rgba(26, 5, 16, 0.6);
+  will-change: transform, opacity, filter;
+}
+
+.name-line.en {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: clamp(2.4rem, 7.6vw, 5.2rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 1;
+  transform: scale(1);
+  filter: blur(0px);
+  transition:
+    opacity 0.9s cubic-bezier(0.35, 0, 0.25, 1),
+    transform 0.9s cubic-bezier(0.35, 0, 0.25, 1),
+    filter 0.9s ease;
+}
+
+.name-line.en.morph-out {
+  opacity: 0;
+  transform: scale(0.76);
+  filter: blur(4px);
+}
+
+.name-line.ta {
+  font-family: "Noto Sans Tamil";
+  font-size: clamp(2.1rem, 6.2vw, 4.3rem);
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  opacity: 0;
+  transform: translate3d(-18vw, 18vh, 0) scale(0.7);
+  filter: blur(6px);
+  transition:
+    opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1.15s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 1.0s ease;
+}
+
+.name-line.ta.ink-in {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+}
+
+.char {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, -52vh, 0);
+  will-change: transform, opacity;
+}
+
+.char.drop-in {
+  animation: drop-bounce 0.78s cubic-bezier(0.22, 1, 0.36, 1) var(--delay) forwards;
+}
+
+@keyframes drop-bounce {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, -48vh, 0);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, 12px, 0);
+  }
+  76% {
+    opacity: 1;
+    transform: translate3d(0, -7px, 0);
+  }
+  90% {
+    opacity: 1;
+    transform: translate3d(0, 3px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.divider-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: min(74vw, 440px);
+  gap: 0.9rem;
+  margin: 0.55rem 0;
+}
+
+.silver-line-wrap {
+  flex: 1;
+  height: 1.5px;
+  position: relative;
+  overflow: hidden;
+}
+
+.silver-line {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(210, 222, 218, 0.38),
+    rgba(242, 246, 244, 0.96),
+    rgba(210, 222, 218, 0.38)
+  );
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.7s cubic-bezier(0.32, 0.72, 0.2, 1);
+}
+
+.amp-symbol {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.35rem, 3.2vw, 2.05rem);
+  font-weight: 500;
+  color: #f8f3e6;
+  -webkit-text-stroke: 0.6px rgba(214, 224, 220, 0.85);
+  paint-order: stroke fill;
+  text-shadow: 0 0 12px rgba(220, 230, 226, 0.36);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.divider-row.visible .silver-line {
+  transform: scaleX(1);
+}
+
+.divider-row.visible .amp-symbol {
+  opacity: 1;
+}
+
+/* Poem Section */
+#poem-section {
+  position: relative;
+  width: 100%;
+  min-height: 76vh;
+  padding: 6.5rem 1.5rem;
+  background: linear-gradient(180deg, #1a0510 0%, #2a0817 50%, #3d0c1f 100%);
+  color: #f8f3e6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.poem-rule {
+  width: min(82vw, 440px);
+  height: 1px;
+  margin: 0 auto;
+  background: linear-gradient(90deg, rgba(214, 224, 220, 0.15), rgba(235, 241, 239, 0.92), rgba(214, 224, 220, 0.15));
+}
+
+.poem-lines {
+  max-width: 760px;
+  padding: 2.8rem 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.poem-stanza-gap {
+  height: 1.9rem;
+}
+
+.poem-line {
+  font-family: "Noto Sans Tamil";
+  font-size: clamp(1.08rem, 2.2vw, 1.38rem);
+  font-weight: 500;
+  line-height: 1.45;
+  color: #f8f3e6;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.poem-line.visible {
+  opacity: 1;
+}
+
+/* Our Story Section */
+#our-story {
+  position: relative;
+  width: 100%;
+  padding: 6rem 1.5rem 7rem;
+  background: linear-gradient(180deg, #3d0c1f 0%, #2a0817 52%, #1a0510 100%);
+  color: #f8f3e6;
+}
+
+.story-heading {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: clamp(2rem, 4.8vw, 3.1rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #f8f3e6;
+  text-shadow: 0 0 18px rgba(214, 224, 220, 0.25);
+  margin-bottom: 4rem;
+}
+
+.timeline {
+  position: relative;
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 1rem 0 2rem;
+}
+
+.timeline-track {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1.5px;
+  transform: translateX(-50%);
+  background: rgba(214, 224, 220, 0.18);
+}
+
+.timeline-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(235, 241, 239, 0.95), rgba(196, 210, 206, 0.8));
+  transform-origin: top center;
+  transform: scaleY(0);
+  will-change: transform;
+}
+
+.milestone {
+  position: relative;
+  width: 50%;
+  padding: 0 2.75rem 3.75rem;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition:
+    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.milestone.left {
+  left: 0;
+  text-align: right;
+  transform: translate3d(-48px, 0, 0);
+}
+
+.milestone.right {
+  left: 50%;
+  text-align: left;
+  transform: translate3d(48px, 0, 0);
+}
+
+.milestone.in-view {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.milestone-dot {
+  position: absolute;
+  top: 0.45rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #f8f3e6;
+  border: 2px solid rgba(214, 224, 220, 0.85);
+  box-shadow: 0 0 12px rgba(220, 230, 226, 0.5);
+}
+
+.milestone.left .milestone-dot {
+  right: -6px;
+}
+
+.milestone.right .milestone-dot {
+  left: -6px;
+}
+
+.milestone-card {
+  background: rgba(26, 5, 16, 0.42);
+  border: 1px solid rgba(214, 224, 220, 0.28);
+  border-radius: 10px;
+  padding: 1.4rem;
+  backdrop-filter: blur(4px);
+}
+
+.milestone-year {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.16em;
+  color: #d6e0dc;
+  margin-bottom: 0.35rem;
+}
+
+.milestone-title {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #f8f3e6;
+  margin-bottom: 0.45rem;
+}
+
+.milestone-desc {
+  font-family: "Noto Sans Tamil", Georgia, serif;
+  font-size: 0.96rem;
+  line-height: 1.55;
+  color: rgba(248, 243, 230, 0.86);
+  margin-bottom: 1rem;
+}
+
+.milestone-photo {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(214, 224, 220, 0.32);
+  background: linear-gradient(135deg, rgba(61, 12, 31, 0.72), rgba(26, 5, 16, 0.92));
+  box-shadow: 0 12px 28px rgba(26, 5, 16, 0.65), 0 4px 12px rgba(61, 12, 31, 0.45);
+}
+
+.milestone-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Blessings from Family Section */
+#blessings {
+  position: relative;
+  width: 100%;
+  padding: 6rem 1.5rem;
+  background: linear-gradient(180deg, #3d0c1f 0%, #2a0817 52%, #1a0510 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.blessings-card {
+  width: 100%;
+  max-width: 740px;
+  background: #f8f3e6;
+  border: 1px solid #c0c0c0;
+  border-radius: 12px;
+  padding: clamp(2.4rem, 5vw, 3.8rem) clamp(1.6rem, 5vw, 3.4rem);
+  box-shadow: 0 22px 50px rgba(26, 5, 16, 0.65), 0 6px 20px rgba(61, 12, 31, 0.45);
+  text-align: center;
+  color: #241019;
+}
+
+.blessings-heading {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.65rem, 3.8vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #1a0510;
+}
+
+.blessings-rule {
+  width: min(65%, 180px);
+  height: 1px;
+  margin: 1rem auto 2.4rem;
+  background: linear-gradient(90deg, rgba(192, 192, 192, 0.25), #c0c0c0, rgba(192, 192, 192, 0.25));
+}
+
+.blessings-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+.blessing-item {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.blessing-item.visible {
+  opacity: 1;
+}
+
+.blessing-ta {
+  font-family: "Noto Sans Tamil";
+  font-size: clamp(1.05rem, 2.1vw, 1.26rem);
+  font-weight: 500;
+  line-height: 1.6;
+  color: #1a0510;
+  margin-bottom: 0.35rem;
+}
+
+.blessing-en {
+  font-family: "Noto Sans Tamil";
+  font-size: clamp(0.86rem, 1.6vw, 0.98rem);
+  font-weight: 500;
+  line-height: 1.5;
+  color: #4f2a3a;
+}
+
+.blessings-caption {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: clamp(0.8rem, 1.5vw, 0.92rem);
+  letter-spacing: 0.12em;
+  color: #3d0c1f;
+  margin-top: 2.4rem;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.blessings-caption.visible {
+  opacity: 1;
+}
+
+/* Merged Walking Together & Ring of Promise Section */
+#walking-and-ring {
+  position: relative;
+  width: 100%;
+  padding: 6rem 1.5rem;
+  background: linear-gradient(180deg, #1a0510 0%, #2a0817 50%, #3d0c1f 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.duo-frame {
+  width: 100%;
+  max-width: 980px;
+  display: grid;
+  grid-template-columns: minmax(0, 400px) 1px minmax(0, 400px);
+  justify-content: center;
+  align-items: start;
+  gap: 3rem;
+}
+
+.duo-col {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.duo-divider {
+  width: 1px;
+  height: 100%;
+  min-height: 360px;
+  align-self: stretch;
+  background: linear-gradient(180deg, rgba(192, 192, 192, 0.12), #c0c0c0, rgba(192, 192, 192, 0.12));
+}
+
+.walking-photo,
+.ring-photo {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  aspect-ratio: 4 / 5;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #c0c0c0;
+  box-shadow: 0 22px 48px rgba(26, 5, 16, 0.7), 0 6px 20px rgba(61, 12, 31, 0.45);
+  background: #1a0510;
+}
+
+.walking-photo img,
+.ring-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Walking: Silk curtains part over 1.4s ease-out */
+.curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 56%;
+  z-index: 2;
+  pointer-events: none;
+  transition: transform 1.4s ease-out;
+  will-change: transform;
+}
+
+.curtain-left {
+  left: 0;
+  background:
+    radial-gradient(ellipse at 25% 35%, rgba(248, 243, 230, 0.14) 0%, rgba(248, 243, 230, 0) 58%),
+    linear-gradient(90deg, #1a0510 0%, #3d0c1f 68%, #260715 100%);
+  border-radius: 0 38% 28% 0 / 0 50% 50% 0;
+}
+
+.curtain-right {
+  right: 0;
+  background:
+    radial-gradient(ellipse at 75% 35%, rgba(248, 243, 230, 0.14) 0%, rgba(248, 243, 230, 0) 58%),
+    linear-gradient(270deg, #1a0510 0%, #3d0c1f 68%, #260715 100%);
+  border-radius: 38% 0 0 28% / 50% 0 0 50%;
+}
+
+#walking-and-ring.open .curtain-left {
+  transform: translate3d(-108%, 0, 0);
+}
+
+#walking-and-ring.open .curtain-right {
+  transform: translate3d(108%, 0, 0);
+}
+
+/* Ring: Glint sweep + focus-in over 1.2s ease-in-out, starting at 0.4s */
+.ring-photo img {
+  filter: blur(8px);
+  opacity: 0.6;
+  transition: filter 1.2s ease-in-out 0.4s, opacity 1.2s ease-in-out 0.4s;
+  will-change: filter, opacity;
+}
+
+.ring-photo::after {
+  content: "";
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  left: -48%;
+  width: 30%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(228, 234, 236, 0.5) 38%,
+    rgba(255, 255, 255, 0.82) 50%,
+    rgba(228, 234, 236, 0.5) 62%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translate3d(0, 0, 0) skewX(-18deg);
+  pointer-events: none;
+  z-index: 2;
+}
+
+#walking-and-ring.open .ring-photo img {
+  filter: blur(0px);
+  opacity: 1;
+}
+
+#walking-and-ring.open .ring-photo::after {
+  animation: ring-glint-sweep 1.2s ease-in-out 0.4s 1 forwards;
+}
+
+@keyframes ring-glint-sweep {
+  from {
+    transform: translate3d(0, 0, 0) skewX(-18deg);
+  }
+  to {
+    transform: translate3d(560%, 0, 0) skewX(-18deg);
+  }
+}
+
+/* Captions under both photos */
+.duo-ta {
+  font-family: "Noto Sans Tamil";
+  font-size: clamp(1.05rem, 2vw, 1.24rem);
+  font-weight: 500;
+  line-height: 1.55;
+  color: #f8f3e6;
+  margin-top: 1.6rem;
+  opacity: 0;
+  transition: opacity 0.75s ease 1.9s;
+}
+
+.duo-en {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: clamp(0.84rem, 1.5vw, 0.98rem);
+  letter-spacing: 0.1em;
+  color: #f8f3e6;
+  margin-top: 0.45rem;
+  opacity: 0;
+  transition: opacity 0.75s ease 2.2s;
+}
+
+.ring-ta {
+  transition-delay: 2.1s;
+}
+
+.ring-en {
+  transition-delay: 2.4s;
+}
+
+#walking-and-ring.open .duo-ta,
+#walking-and-ring.open .duo-en {
+  opacity: 1;
+}
+
+/* PAGE A: Our Dua */
+.dua-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 6rem 1.5rem 6.5rem;
+  background: linear-gradient(180deg, #3d0c1f 0%, #2a0817 50%, #1a0510 100%);
+  color: #f8f3e6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.dua-scroll {
+  position: relative;
+  width: 100%;
+  max-width: 640px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.scroll-roller {
+  position: relative;
+  width: calc(100% + 22px);
+  height: 18px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e2e5e6 0%, #c0c0c0 48%, #7e8082 100%);
+  border: 1px solid #c0c0c0;
+  box-shadow: 0 6px 16px rgba(10, 2, 7, 0.6);
+  z-index: 3;
+}
+
+.scroll-roller::before,
+.scroll-roller::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 10px;
+  height: 24px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #e2e5e6 0%, #a8a9ab 60%, #6d6f70 100%);
+  border: 1px solid #c0c0c0;
+}
+
+.scroll-roller::before {
+  left: -4px;
+}
+
+.scroll-roller::after {
+  right: -4px;
+}
+
+.scroll-sheet {
+  width: 100%;
+  overflow: hidden;
+  background: linear-gradient(180deg, #f3ecdc 0%, #f8f3e6 18%, #f8f3e6 82%, #efe7d5 100%);
+  border-left: 1px solid #c0c0c0;
+  border-right: 1px solid #c0c0c0;
+  box-shadow:
+    inset 0 12px 18px rgba(61, 12, 31, 0.14),
+    inset 0 -12px 18px rgba(61, 12, 31, 0.14),
+    0 20px 44px rgba(10, 2, 7, 0.58);
+  height: 0px;
+  will-change: height;
+}
+
+.scroll-inner {
+  padding: 2.8rem clamp(1.5rem, 5vw, 3.2rem);
+  color: #1a0510;
+}
+
+.dua-ar {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.65rem, 3.6vw, 2.35rem);
+  line-height: 1.85;
+  text-align: right;
+  color: #1a0510;
+  margin-bottom: 1.5rem;
+}
+
+.dua-ta {
+  font-family: "Noto Sans Tamil";
+  font-size: clamp(1.02rem, 2vw, 1.22rem);
+  font-weight: 500;
+  line-height: 1.65;
+  text-align: center;
+  color: #2b0f1b;
+  margin-bottom: 1.1rem;
+}
+
+.dua-source {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: clamp(0.82rem, 1.5vw, 0.94rem);
+  letter-spacing: 0.14em;
+  text-align: center;
+  color: #4f2a3a;
+}
+
+.scroll-edge-light {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, rgba(192, 192, 192, 0), #f8f3e6, #c0c0c0, rgba(192, 192, 192, 0));
+  box-shadow: 0 0 14px 2px rgba(248, 243, 230, 0.65);
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.dua-scroll.unrolling .scroll-edge-light {
+  opacity: 1;
+}
+
+/* Gratitude Section (Stardust Path + Full-Screen Tree of Gratitude) */
+.gratitude-page {
+  position: relative;
+  width: 100%;
+  padding: 0;
+  background: linear-gradient(180deg, #1a0510 0%, #3d0c1f 50%, #1a0510 100%);
+  color: #f8f3e6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 1. Stardust Path */
+.stardust-wrap {
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: 5.5rem 1.5rem 4rem;
+}
+
+.stardust-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+.stardust-trail {
+  transition: stroke-dashoffset 0.08s linear;
+}
+
+.stardust-star {
+  fill: rgba(192, 192, 192, 0.18);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.55);
+  transition: fill 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease;
+}
+
+.stardust-star.lit {
+  fill: #f8f3e6;
+  transform: scale(1);
+  filter: drop-shadow(0 0 6px rgba(248, 243, 230, 0.85));
+}
+
+.stardust-final-star {
+  fill: rgba(192, 192, 192, 0.25);
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.55);
+  opacity: 0.3;
+  transition: fill 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.6s ease;
+}
+
+.stardust-final-star.lit {
+  fill: #f8f3e6;
+  transform: scale(1);
+  opacity: 1;
+}
+
+/* 2. Full-Screen Tree of Gratitude */
+.gratitude-tree-wrap {
+  width: 100%;
+  max-width: none;
+  display: block;
+}
+
+.gratitude-tree-frame {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  max-width: 100vw;
+  max-height: 100vh;
+  margin: 0;
+  border-radius: 0;
+  overflow: hidden;
+  border: none;
+  box-shadow: none;
+  background: linear-gradient(180deg, #3d0c1f 0%, #240614 50%, #1a0510 100%);
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.gratitude-tree-frame.visible {
+  opacity: 1;
+}
+
+.gratitude-img-stage {
+  position: relative;
+  width: min(100vw, calc(100vh * 1122 / 1402));
+  height: min(100vh, calc(100vw * 1402 / 1122));
+  max-width: 100vw;
+  max-height: 100vh;
+  z-index: 2;
+}
+
+.gratitude-img-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  display: block;
+}
+
+.gratitude-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(26, 5, 16, 0.2);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.gratitude-spots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.gratitude-dot {
+  position: absolute;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid #f8f3e6;
+  background: #ecefef;
+  box-shadow: 0 0 14px 3px rgba(248, 243, 230, 0.72);
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0;
+  cursor: pointer;
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+}
+
+.gratitude-dot.visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  pointer-events: auto;
+  animation: dot-pulse 2.6s ease-in-out infinite;
+}
+
+.gratitude-dot.selected {
+  background: #f8f3e6;
+  box-shadow: 0 0 20px 6px rgba(248, 243, 230, 0.95);
+}
+
+.gratitude-dot:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.gratitude-dot:focus-visible {
+  outline: 2px solid #f8f3e6;
+  outline-offset: 4px;
+}
+
+@keyframes dot-pulse {
+  0%, 100% {
+    box-shadow: 0 0 12px 2px rgba(248, 243, 230, 0.62);
+  }
+  50% {
+    box-shadow: 0 0 22px 7px rgba(248, 243, 230, 0.92);
+  }
+}
+
+.gratitude-selected {
+  position: absolute;
+  z-index: 5;
+  max-width: 260px;
+  padding: 0.95rem 1.15rem;
+  border-radius: 10px;
+  border: 1px solid #c0c0c0;
+  background: rgba(42, 8, 23, 0.78);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 28px rgba(26, 5, 16, 0.65);
+  text-align: left;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  pointer-events: none;
+}
+
+.gratitude-selected[hidden] {
+  display: none;
+}
+
+.gratitude-selected.has-text {
+  opacity: 1;
+}
+
+.gratitude-line-ta {
+  font-family: "Noto Sans Tamil";
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #f8f3e6;
+  margin-bottom: 0.3rem;
+}
+
+.gratitude-line-en {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  color: #f8f3e6;
+}
+
+/* Thank You & Candle Closing */
+.thank-you-page {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  overflow: hidden;
+  padding: 6rem 1.5rem 9rem;
+  background: linear-gradient(180deg, #1a0510 0%, #2a0817 50%, #3d0c1f 100%);
+  color: #f8f3e6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.page-heading {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: clamp(1.9rem, 4.6vw, 3rem);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  text-align: center;
+  color: #f8f3e6;
+  text-shadow: 0 0 18px rgba(192, 192, 192, 0.25);
+  margin-bottom: 3rem;
+}
+
+.thank-you-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(16, 3, 10, 0);
+  pointer-events: none;
+  transition: background 2.4s ease;
+  z-index: 1;
+}
+
+.thank-you-page.dimmed .thank-you-dim {
+  background: rgba(16, 3, 10, 0.62);
+}
+
+.thank-you-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  text-align: center;
+}
+
+.thank-you-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  margin-bottom: 2.5rem;
+}
+
+.ty-line {
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+
+.ty-line.visible {
+  opacity: 1;
+}
+
+.ty-ta {
+  font-family: "Noto Sans Tamil";
+  font-size: clamp(1.1rem, 2.2vw, 1.35rem);
+  line-height: 1.65;
+  color: #f8f3e6;
+  margin-bottom: 0.35rem;
+}
+
+.ty-en {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: clamp(0.88rem, 1.6vw, 1rem);
+  letter-spacing: 0.08em;
+  color: #c0c0c0;
+}
+
+.closing-bottom-line {
+  font-family: "Cinzel", Georgia, "Times New Roman", serif;
+  font-size: 0.92rem;
+  letter-spacing: 0.14em;
+  color: #f8f3e6;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.thank-you-page.dimmed .closing-bottom-line {
+  opacity: 1;
+}
+
+.candles-row {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.candle-glow {
+  width: 14px;
+  height: 22px;
+  border-radius: 50% 50% 45% 45%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(226, 232, 234, 0.45) 55%, rgba(226, 232, 234, 0) 100%);
+  box-shadow: 0 0 22px 8px rgba(235, 240, 242, 0.32);
+  animation: candle-flicker 2.2s ease-in-out infinite alternate;
+}
+
+.candle-glow:nth-child(2) {
+  animation-delay: 0.4s;
+  animation-duration: 1.9s;
+}
+
+.candle-glow:nth-child(3) {
+  width: 18px;
+  height: 28px;
+  animation-delay: 0.8s;
+  animation-duration: 2.4s;
+}
+
+.candle-glow:nth-child(4) {
+  animation-delay: 0.2s;
+  animation-duration: 2.1s;
+}
+
+.candle-glow:nth-child(5) {
+  animation-delay: 0.6s;
+  animation-duration: 1.8s;
+}
+
+@keyframes candle-flicker {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.92, 0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04, 1.08);
+  }
+  100% {
+    opacity: 0.78;
+    transform: scale(0.96, 1.0);
+  }
+}
+
+@media (max-width: 768px) {
+  .timeline-track {
+    left: 18px;
+  }
+
+  .milestone,
+  .milestone.left,
+  .milestone.right {
+    width: 100%;
+    left: 0;
+    text-align: left;
+    padding: 0 0 2.75rem 3rem;
+    transform: translate3d(32px, 0, 0);
+  }
+
+  .milestone.in-view {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .milestone.left .milestone-dot,
+  .milestone.right .milestone-dot {
+    left: 12px;
+    right: auto;
+  }
+
+  .candles-row {
+    gap: 1.4rem;
+  }
+
+  #blessings {
+    padding: 4.5rem 20px;
+  }
+
+  .blessings-card {
+    padding: 2rem 1.25rem;
+  }
+
+  .blessings-heading {
+    font-size: 1.35rem;
+  }
+
+  #walking-and-ring {
+    padding: 4.5rem 20px;
+  }
+
+  .ring-photo::after {
+    width: 38%;
+  }
+
+  .duo-frame {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .duo-divider {
+    width: min(65%, 220px);
+    height: 1px;
+    min-height: 0;
+    margin: 0 auto;
+    background: linear-gradient(90deg, rgba(192, 192, 192, 0.12), #c0c0c0, rgba(192, 192, 192, 0.12));
+  }
+
+  .dua-page {
+    padding: 4.5rem 20px 5.5rem;
+  }
+
+  .scroll-inner {
+    padding: 2rem 1.25rem;
+  }
+
+  .gratitude-page {
+    padding: 0;
+  }
+
+  .stardust-wrap {
+    padding: 4rem 16px 3rem;
+  }
+
+  .stardust-trail {
+    stroke-width: 1;
+  }
+
+  .gratitude-tree-frame {
+    width: 100vw;
+    height: 100vh;
+    max-width: 100vw;
+    max-height: 100vh;
+  }
+
+  .gratitude-dot {
+    width: 18px;
+    height: 18px;
+  }
+
+  .gratitude-selected {
+    max-width: min(82vw, 240px);
+    padding: 0.8rem 0.95rem;
+  }
+
+  .gratitude-line-ta {
+    font-size: 0.9rem;
+  }
+
+  .gratitude-line-en {
+    font-size: 0.74rem;
+  }
+}
